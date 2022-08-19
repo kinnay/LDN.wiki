@@ -1,4 +1,4 @@
-This page describes some common issues that you may encounter while using LDN, along with the solution. If your problem is still not solved, feel free to create an issue.
+This page describes some common issues that you may encounter while using LDN, along with the solution. If your problem is still not solved, feel free to create an issue on github.
 
 **1. PermissionError: [Errno 1] Operation not permitted**
 
