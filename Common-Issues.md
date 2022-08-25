@@ -12,7 +12,11 @@ Check if you installed the LDN package correctly. If you run your scripts as roo
 
 Something is occupying your WLAN hardware. Try disabling the network-manager service: `sudo service network-manager stop`.
 
-**4. trio.TooSlowError**
+**4. OSError: [Errno 95] Operation not supported**
+
+Your WLAN driver doesn't support a required feature. Check if your driver supports monitor mode, station mode (if you want to join a network) and AP mode (if you want to host a network). If not, see if you can find a better driver or buy a different wireless card.
+
+**5. trio.TooSlowError**
 
 This package uses monitor mode to receive action frames from the host. This means that, if you want to join a network, that your hardware must be able to operate in monitor mode and station mode at the same time. Many chips do not support this however.
 
