@@ -16,10 +16,14 @@ Something is occupying your WLAN hardware. Try disabling the network-manager ser
 
 Your WLAN driver doesn't support a required feature. Check if your driver supports monitor mode, station mode (if you want to join a network) and AP mode (if you want to host a network). If not, see if you can find a better driver or buy a different wireless card.
 
+**5. OSError: [Errno 23] Too many open files in system**
+
+The interface name that you are trying to use already exists. If your script failed to shut down properly it may not have removed the interfaces that it created. Try running `sudo iw ldn del` and `sudo iw ldn-mon del`. Alternatively, specify a different `ifname` (see docs).
+
 **5. trio.TooSlowError**
 
 This package uses monitor mode to receive action frames from the host. This means that, if you want to join a network, that your hardware must be able to operate in monitor mode and station mode at the same time. Many chips do not support this however.
 
-If you can figure out a way to receive action frames on Linux without monitor mode, please let me know.
+If that is the case, the only solution is to attach a better wireless card to your computer through USB. Personally, I had good luck with an `Alfa AWUS036ACM`. Also specify the correct `phyname` in the scripts since an external wireless card unlikely to be named `phy0`.
 
-For now, the solution is to attach a second wireless card to your computer through USB. That is why this package allows you to specify different PHYs for monitor and station mode.
+If you can figure out a way to receive action frames on Linux without monitor mode, please let me know.
