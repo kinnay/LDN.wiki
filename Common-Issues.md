@@ -10,7 +10,7 @@ Check if you installed the LDN package correctly. If you run your scripts as roo
 
 **3. OSError: [Errno 16] Device or resource busy**
 
-Something is occupying your WLAN hardware. Try disabling the network-manager service: `sudo service network-manager stop`.
+Something is occupying your WLAN hardware. Try disabling the NetworkManager service: `sudo service NetworkManager stop`.
 
 **4. OSError: [Errno 95] Operation not supported**
 
