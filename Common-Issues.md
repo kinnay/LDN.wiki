@@ -19,3 +19,7 @@ Your WLAN driver doesn't support a required feature. Check if your driver suppor
 **5. OSError: [Errno 23] Too many open files in system**
 
 The interface name that you are trying to use already exists. If your script failed to shut down properly it may not have removed the interfaces that it created. Try running `sudo iw ldn del` and `sudo iw ldn-mon del`. Alternatively, specify a different `ifname` (see docs).
+
+**6. ConnectionError: Failed to obtain IP address after joining network (timeout)**
+
+The host of the network broadcasts an action frame every 100 milliseconds to provide updates about the network. Unfortunately, some WLAN drivers discard action frames that are sent to the broadcast address after joining a network. See if you can find a better driver or buy a different wireless card.
