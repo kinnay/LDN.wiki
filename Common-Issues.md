@@ -4,6 +4,8 @@ This page describes some common issues that you may encounter while using LDN, a
 
 LDN requires low-level access to your WLAN hardware. Run your scripts as root: `sudo -E python3 script.py`.
 
+Alternatively, start your script with `cap_net_admin` and `cap_net_raw`.
+
 **2. ModuleNotFoundError: No module named 'ldn'**
 
 Check if you installed the LDN package correctly. If you run your scripts as root, you must either install the package system-wide (run pip as root), or pass the -E flag to sudo: `sudo -E python3 script.py`.
