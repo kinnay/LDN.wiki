@@ -20,7 +20,7 @@ Try disabling the NetworkManager service: `sudo service NetworkManager stop`.
 
 **5. OSError: [Errno 23] Too many open files in system**
 
-The interface name that you are trying to use already exists. If your script failed to shut down properly it may not have removed the interfaces that it created. Try running `sudo iw ldn del` and `sudo iw ldn-mon del`. Alternatively, specify a different `ifname` (see docs).
+The interface name that you are trying to use already exists. If your script failed to shut down properly it may not have removed the interfaces that it created. Try running `sudo iw ldn del` and `sudo iw ldn-ack del`. Alternatively, specify a different `ifname` (see docs).
 
 **6. ConnectionError: Failed to obtain IP address after joining network (timeout)**
 
