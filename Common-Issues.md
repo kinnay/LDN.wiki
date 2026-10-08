@@ -24,4 +24,6 @@ The interface name that you are trying to use already exists. If your script fai
 
 **6. ConnectionError: Failed to obtain IP address after joining network (timeout)**
 
-The host of the network broadcasts an action frame every 100 milliseconds to provide updates about the network. Unfortunately, some WLAN drivers discard action frames that are sent to the broadcast address after joining a network. See if you can find a better driver or buy a different wireless card.
+The host of the network broadcasts an action frame every 100 milliseconds to provide updates about the network. Unfortunately, some WLAN drivers discard action frames that are sent to the broadcast address after joining a network. This affects the `iwlwifi` driver and possibly others.
+
+According to experiments, MediaTek and Realtek drivers work the best. The `mt7921e` driver is known to work.
